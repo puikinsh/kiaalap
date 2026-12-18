@@ -318,28 +318,8 @@
 }
 </style>
 
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    // Select all checkbox functionality
-    const selectAll = document.getElementById('selectAll');
-    const checkboxes = document.querySelectorAll('.list-group-item .form-check-input');
-
-    if (selectAll) {
-        selectAll.addEventListener('change', function() {
-            checkboxes.forEach(checkbox => {
-                checkbox.checked = selectAll.checked;
-            });
-        });
-    }
-
-    // Individual checkbox click handling
-    checkboxes.forEach(checkbox => {
-        checkbox.addEventListener('click', function(e) {
-            e.stopPropagation();
-        });
-    });
-});
-</script>
 
 
+
+<script type="module" src="/src/js/mail.js"></script>
 {{> scripts}}

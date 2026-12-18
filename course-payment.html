@@ -49,7 +49,7 @@
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
                         <h1 class="h3 fw-bold mb-2">Course Payment</h1>
-                        <p class="text-muted mb-0">Process course enrollment payments securely</p>
+                        <p class="text-muted mb-0">Preview a sample course enrollment</p>
                     </div>
                     <div class="d-none d-md-flex gap-2">
                         <button type="button" class="btn btn-outline-secondary">
@@ -70,12 +70,12 @@
                             <i class="bi bi-shield-check text-success" style="font-size: 1.5rem;"></i>
                         </div>
                         <div class="flex-grow-1">
-                            <h6 class="mb-1 fw-semibold text-gray-900">🔒 Bank-Level Security</h6>
-                            <p class="mb-0 small text-muted">All payments are encrypted with 256-bit SSL and PCI DSS compliant. Your data is never stored on our servers.</p>
+                            <h6 class="mb-1 fw-semibold text-gray-900">Demo payment</h6>
+                            <p class="mb-0 small text-muted">Use fictional details only. This preview does not charge a payment method or save billing information.</p>
                         </div>
                         <div class="d-none d-md-flex align-items-center gap-2 text-success small">
                             <i class="bi bi-patch-check"></i>
-                            <span class="fw-medium">Verified Secure</span>
+                            <span class="fw-medium">Local preview</span>
                         </div>
                     </div>
                 </div>
@@ -95,7 +95,7 @@
                                     <div>
                                         <label for="studentId" class="form-label">Student ID <span class="text-danger">*</span></label>
                                         <div class="input-group">
-                                            <input type="text" class="form-control" id="studentId" placeholder="Enter Student ID" required autocomplete="off">
+                                            <input type="text" class="form-control" id="studentId" placeholder="STU2024001" required autocomplete="off">
                                             <button class="btn btn-outline-secondary" type="button" id="searchStudent" aria-label="Search">
                                                 <i aria-hidden="true" class="bi bi-search"></i>
                                             </button>
@@ -174,7 +174,7 @@
                             <div class="dashboard-card-header">
                                 <div class="d-flex align-items-center">
                                     <h5 class="dashboard-card-title mb-0">Payment Information</h5>
-                                    <i class="bi bi-lock-fill text-success ms-2" title="Secure Payment"></i>
+                                    <i class="bi bi-lock-fill text-success ms-2" title="Demo payment"></i>
                                 </div>
                             </div>
                             <div class="dashboard-card-body">
@@ -395,14 +395,14 @@
 
                                 <div class="d-grid">
                                     <button type="submit" class="btn btn-primary btn-lg" id="processPayment">
-                                        <i class="bi bi-lock me-2"></i>Process Secure Payment
+                                        <i class="bi bi-lock me-2"></i>Preview Payment
                                     </button>
                                 </div>
 
                                 <div class="text-center mt-3">
                                     <small class="text-muted">
                                         <i class="bi bi-shield-lock me-1"></i>
-                                        Secured by 256-bit SSL encryption
+                                        No payment will be processed
                                     </small>
                                 </div>
                             </div>
@@ -417,29 +417,29 @@
                                 <div class="d-flex align-items-center mb-3">
                                     <i class="bi bi-shield-check text-success me-3"></i>
                                     <div>
-                                        <h6 class="mb-1">SSL Encryption</h6>
-                                        <small class="text-muted">256-bit SSL security</small>
+                                        <h6 class="mb-1">Local preview</h6>
+                                        <small class="text-muted">No payment requests</small>
                                     </div>
                                 </div>
                                 <div class="d-flex align-items-center mb-3">
                                     <i class="bi bi-credit-card-2-back text-success me-3"></i>
                                     <div>
-                                        <h6 class="mb-1">PCI Compliant</h6>
-                                        <small class="text-muted">Industry standard security</small>
+                                        <h6 class="mb-1">Demo only</h6>
+                                        <small class="text-muted">Use fictional details</small>
                                     </div>
                                 </div>
                                 <div class="d-flex align-items-center mb-3">
                                     <i class="bi bi-eye-slash text-success me-3"></i>
                                     <div>
-                                        <h6 class="mb-1">Privacy Protected</h6>
-                                        <small class="text-muted">No data stored on servers</small>
+                                        <h6 class="mb-1">Billing details</h6>
+                                        <small class="text-muted">Cleared on page exit</small>
                                     </div>
                                 </div>
                                 <div class="d-flex align-items-center">
                                     <i class="bi bi-telephone text-success me-3"></i>
                                     <div>
-                                        <h6 class="mb-1">24/7 Support</h6>
-                                        <small class="text-muted">Call (555) 123-4567</small>
+                                        <h6 class="mb-1">Student lookup</h6>
+                                        <small class="text-muted">Try STU2024001</small>
                                     </div>
                                 </div>
                             </div>
@@ -514,7 +514,8 @@
             // Form validation
             const form = document.querySelector('.needs-validation');
             form.addEventListener('submit', function(event) {
-                if (!form.checkValidity()) {
+                event.preventDefault();
+            if (!form.checkValidity()) {
                     event.preventDefault();
                     event.stopPropagation();
                 }
@@ -564,17 +565,6 @@
                 this.value = formattedValue;
             });
 
-            // Student search simulation
-            document.getElementById('searchStudent').addEventListener('click', function() {
-                const studentId = document.getElementById('studentId').value;
-                if (studentId) {
-                    // Simulate student lookup
-                    document.getElementById('studentName').value = 'John Doe';
-                    document.getElementById('studentEmail').value = 'john.doe@student.edu';
-                    document.getElementById('studentPhone').value = '(555) 123-4567';
-                }
-            });
-
             // Security: Clear sensitive data on page unload
             window.addEventListener('beforeunload', function() {
                 sensitiveFields.forEach(fieldId => {
@@ -585,4 +575,5 @@
         });
 </script>
 
+<script type="module" src="/src/js/reports.js"></script>
 {{> scripts}}

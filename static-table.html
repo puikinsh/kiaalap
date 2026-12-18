@@ -670,31 +670,6 @@
 <script>
 // Table interactions
 document.addEventListener('DOMContentLoaded', function() {
-    // Add click handlers for action buttons
-    const viewButtons = document.querySelectorAll('.btn-view');
-    const editButtons = document.querySelectorAll('.btn-edit');
-    const deleteButtons = document.querySelectorAll('.btn-delete');
-
-    viewButtons.forEach(btn => {
-        btn.addEventListener('click', function() {
-            alert('View functionality would open student/course details');
-        });
-    });
-
-    editButtons.forEach(btn => {
-        btn.addEventListener('click', function() {
-            alert('Edit functionality would open edit form');
-        });
-    });
-
-    deleteButtons.forEach(btn => {
-        btn.addEventListener('click', function() {
-            if (confirm('Are you sure you want to delete this record?')) {
-                alert('Delete functionality would remove the record');
-            }
-        });
-    });
-
     // Table row selection
     const tableRows = document.querySelectorAll('tbody tr');
     tableRows.forEach(row => {

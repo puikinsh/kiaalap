@@ -510,41 +510,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 previewImg.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
             });
 
-            // Form validation
-            form.addEventListener('submit', function(e) {
-                e.preventDefault();
-                e.stopPropagation();
-
-                if (form.checkValidity()) {
-                    // Simulate form submission
-                    const submitBtn = form.querySelector('button[type="submit"]');
-                    const originalText = submitBtn.innerHTML;
-                    submitBtn.innerHTML = '<i class="spinner-border spinner-border-sm me-2"></i>Saving...';
-                    submitBtn.disabled = true;
-
-                    setTimeout(() => {
-                        alert('Asset added successfully!');
-                        // In real app, would redirect to library-assets.html
-                        console.log('Form data:', new FormData(form));
-                        submitBtn.innerHTML = originalText;
-                        submitBtn.disabled = false;
-                    }, 2000);
-                }
-
-                form.classList.add('was-validated');
-            });
-
-            // Save and add another functionality
-            document.getElementById('saveAndAddAnother').addEventListener('click', function() {
-                if (form.checkValidity()) {
-                    // Save current form then reset for new entry
-                    console.log('Saving and resetting form...');
-                    form.reset();
-                    form.classList.remove('was-validated');
-                    removeImageBtn.click();
-                }
-            });
-
             // Fill sample data
             document.getElementById('fillSampleData').addEventListener('click', function() {
                 document.getElementById('assetTitle').value = 'Introduction to Computer Science';
@@ -574,12 +539,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             });
 
-            // Preview functionality
-            document.getElementById('previewAsset').addEventListener('click', function() {
-                // Would show a modal with asset preview
-                console.log('Showing asset preview...');
-            });
-
             // Auto-generate barcode if not provided
             document.getElementById('assetTitle').addEventListener('blur', function() {
                 const barcodeField = document.getElementById('assetBarcode');
@@ -593,4 +552,5 @@ document.addEventListener('DOMContentLoaded', function() {
         });
 </script>
 
+<script type="module" src="/src/js/directory.js"></script>
 {{> scripts}}

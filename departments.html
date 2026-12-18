@@ -482,32 +482,8 @@
     {{> footer}}
 </div>
 
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-            // Department search functionality
-            const searchInput = document.getElementById('departmentSearch');
-            const statusFilter = document.getElementById('statusFilter');
-            const tableRows = document.querySelectorAll('tbody tr');
-
-            function filterTable() {
-                const searchTerm = searchInput.value.toLowerCase();
-                const statusFilter = statusFilter.value.toLowerCase();
-
-                tableRows.forEach(row => {
-                    const departmentName = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
-                    const status = row.querySelector('.badge').textContent.toLowerCase();
-
-                    const matchesSearch = departmentName.includes(searchTerm);
-                    const matchesStatus = statusFilter === '' || status.includes(statusFilter);
-
-                    row.style.display = matchesSearch && matchesStatus ? '' : 'none';
-                });
-            }
-
-            searchInput.addEventListener('input', filterTable);
-            statusFilter.addEventListener('change', filterTable);
-        });
-</script>
 
 
+
+<script type="module" src="/src/js/directory.js"></script>
 {{> scripts}}

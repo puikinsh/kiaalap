@@ -477,7 +477,12 @@ body {
     }
 
     .search-form.active {
-        width: 200px;
+        position: fixed;
+        inset: var(--header-height) 0 auto;
+        width: auto;
+        background: white;
+        transform: none;
+        z-index: 1;
     }
 
     .hide-mobile {
@@ -684,6 +689,43 @@ body {
     border-bottom: none;
 }
 
+/* Let charts shrink with the content column after the sidebar opens. */
+.earnings-layout {
+    grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+    scroll-margin-top: 85px;
+}
+
+.earnings-stats {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+}
+
+.earnings-layout .chart-wrapper,
+.earnings-stats .stats-card {
+    min-width: 0;
+}
+
+.student-initials {
+    display: grid;
+    place-items: center;
+    font-weight: 600;
+    flex: 0 0 40px;
+    height: 40px;
+}
+
+@media (max-width: 1100px) {
+    .earnings-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (min-width: 650px) and (max-width: 1100px) {
+    .earnings-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
 /* Responsive Grid System */
 .dashboard-grid {
     display: grid;
@@ -737,6 +779,52 @@ body {
 
     .stats-card-value {
         font-size: 24px;
+    }
+}
+
+@media (max-width: 575px) {
+    .top-navbar {
+        padding-inline: 0.5rem;
+    }
+
+    .top-navbar > .container-fluid {
+        flex-wrap: nowrap;
+        padding-inline: 0;
+    }
+
+    .top-navbar .hamburger-menu {
+        margin-right: 0.25rem;
+    }
+
+    .top-navbar .navbar-brand {
+        font-size: 1.125rem;
+    }
+
+    .top-navbar .dropdown-menu {
+        max-width: calc(100vw - 1rem);
+    }
+
+    .dashboard-content > .container-fluid {
+        padding-inline: 0;
+    }
+}
+
+@media (max-width: 379px) {
+    .top-navbar .navbar-brand {
+        display: none;
+    }
+}
+
+@media (min-width: 360px) and (max-width: 768px) {
+    .campus-stats {
+        gap: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .campus-stats .stats-card-label {
+        min-height: 3em;
+        font-size: 11px;
+        overflow-wrap: anywhere;
     }
 }
 
@@ -814,4 +902,42 @@ body {
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
+}
+
+/* Search and alerts stay inside the viewport on short phones. */
+.search-form.active {
+    overflow: visible;
+}
+
+/* Other phone menus start at the header. Search results follow the input. */
+#searchResults {
+    position: absolute !important;
+    inset: 100% 0 auto !important;
+    max-height: min(45vh, 23rem);
+    overflow: auto;
+}
+
+.top-navbar [data-notice] {
+    white-space: normal;
+    border-inline-start: 3px solid var(--native-accent, #1b60c4);
+}
+
+.top-navbar .notice-read {
+    border-inline-start-color: transparent;
+}
+
+.top-navbar .notice-read .fw-semibold {
+    font-weight: normal !important;
+}
+
+#notificationsToggle + .dropdown-menu {
+    max-height: calc(100dvh - 5rem);
+    overflow-y: auto;
+}
+
+[data-native-accent] .sidebar-nav .nav-link.active,
+[data-native-accent] [href="index.html?tool=customize"].btn {
+    color: var(--native-ink);
+    background-color: var(--native-accent);
+    border-color: var(--native-accent);
 }

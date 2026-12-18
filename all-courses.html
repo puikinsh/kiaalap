@@ -579,28 +579,6 @@
                 }
             });
 
-            // Select all checkbox functionality
-            const selectAll = document.getElementById('selectAll');
-            const checkboxes = document.querySelectorAll('tbody input[type="checkbox"]');
-
-            selectAll?.addEventListener('change', function() {
-                checkboxes.forEach(checkbox => {
-                    checkbox.checked = this.checked;
-                });
-            });
-
-            // Individual checkbox change
-            checkboxes.forEach(checkbox => {
-                checkbox.addEventListener('change', function() {
-                    const allChecked = Array.from(checkboxes).every(cb => cb.checked);
-                    const someChecked = Array.from(checkboxes).some(cb => cb.checked);
-
-                    if (selectAll) {
-                        selectAll.checked = allChecked;
-                        selectAll.indeterminate = !allChecked && someChecked;
-                    }
-                });
-            });
         });
 
 if ('PerformanceObserver' in window) {
@@ -615,4 +593,5 @@ if ('PerformanceObserver' in window) {
         }
 </script>
 
+<script type="module" src="/src/js/directory.js"></script>
 {{> scripts}}

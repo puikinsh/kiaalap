@@ -8,7 +8,16 @@ Kiaalap has undergone a complete modernization from a legacy Bootstrap 3/4 templ
 
 ---
 
-## [Unreleased]
+## [4.1.0] - 2026-12-18
+
+- Add Class attendance to the existing menu, linked to local sample records.
+- Expand the page builder to 33 components, editable project files, 24 blocks and interactive HTML downloads.
+- Connect board deadlines, reminders, inbox drafts, bulk archive, team chat, notifications and invoice previews.
+- Add the **Campus earnings** report with filters, CSV export and an offline analyst that links to the underlying records.
+- Compare department earnings, then change the quarter and inspect the new figures.
+- Add a [dashboard builder and page templates](DASHBOARD.md) inside Kiaalap. Reorder and hide existing sections, save layouts locally and export reusable HTML.
+- Add dark mode, Spanish and Arabic display preferences, responsive table actions and browser regression coverage.
+- Refresh dependencies and document the static and source editions separately.
 
 ### Documentation
 

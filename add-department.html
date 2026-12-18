@@ -580,38 +580,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 previewModal.show();
             }
 
-            // Form submission
-            form.addEventListener('submit', function(event) {
-                event.preventDefault();
-                event.stopPropagation();
-
-                if (form.checkValidity()) {
-                    // Simulate form submission
-                    const submitBtn = form.querySelector('button[type="submit"]');
-                    const originalText = submitBtn.innerHTML;
-
-                    submitBtn.disabled = true;
-                    submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Creating...';
-
-                    setTimeout(() => {
-                        submitBtn.disabled = false;
-                        submitBtn.innerHTML = originalText;
-
-                        const successModal = new bootstrap.Modal(document.getElementById('successModal'));
-                        successModal.show();
-                    }, 2000);
-                } else {
-                    // Show validation errors
-                    const firstInvalid = form.querySelector(':invalid');
-                    if (firstInvalid) {
-                        firstInvalid.focus();
-                        firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    }
-                }
-
-                form.classList.add('was-validated');
-            });
-
             // Progress tracking
             function updateProgress() {
                 const requiredFields = form.querySelectorAll('[required]');
@@ -690,4 +658,5 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
 
+<script type="module" src="/src/js/directory.js"></script>
 {{> scripts}}

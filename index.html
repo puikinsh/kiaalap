@@ -10,14 +10,20 @@
     <main class="dashboard-content" id="main-content">
         <div class="container-fluid">
             <!-- Page Header -->
-            <div class="mb-3">
-                <h1 class="h3 font-bold">Dashboard Overview</h1>
-                <p class="text-muted text-sm">Welcome back! Here's what's happening with your institution today.</p>
+            <div class="mb-4 d-flex flex-wrap gap-3 justify-content-between align-items-center">
+                <div>
+                    <h1 class="h3 font-bold mb-1">Dashboard Overview</h1>
+                    <p class="text-muted text-sm mb-0">Department earnings, enrollment and campus activity</p>
+                </div>
+                <nav aria-label="Campus tools" class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-outline-primary" href="index.html?tool=projects"><i class="bi bi-kanban me-1" aria-hidden="true"></i>Projects</a>
+                    <a class="btn btn-primary" href="index.html?tool=customize"><i class="bi bi-sliders me-1" aria-hidden="true"></i>Customize</a>
+                </nav>
             </div>
 
             <!-- Stats Cards Row -->
-            <div class="dashboard-row">
-                <div class="dashboard-grid grid-cols-4">
+            <div class="dashboard-row" data-widget-title="Department earnings">
+                <div class="dashboard-grid grid-cols-4 campus-stats">
                     <div class="stats-card">
                         <div class="stats-card-label">Computer Technologies</div>
                         <div class="stats-card-value">$5,000</div>
@@ -57,20 +63,33 @@
             </div>
 
             <!-- Charts Row -->
-            <div class="dashboard-row">
-                <div class="dashboard-grid grid-cols-3" style="grid-template-columns: 2fr 1fr;">
+            <div class="dashboard-row" data-widget-title="University earnings and traffic">
+                <div class="dashboard-grid earnings-layout" id="earnings">
                     <!-- Main Chart -->
                     <div class="chart-wrapper">
-                        <div class="dashboard-card-header">
-                            <h5 class="dashboard-card-title">University Earnings</h5>
+                        <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3">
+                            <h2 class="dashboard-card-title mb-0">University Earnings</h2>
+                            <select class="form-select form-select-sm w-auto" aria-label="Earnings period" id="earnings-period">
+                                <option value="all">Full year</option>
+                                <option value="0">Q1 · Jan–Mar</option>
+                                <option value="1">Q2 · Apr–Jun</option>
+                                <option value="2">Q3 · Jul–Sep</option>
+                                <option value="3">Q4 · Oct–Dec</option>
+                            </select>
                         </div>
+                        <div class="d-flex align-items-center gap-2 flex-wrap mb-2">
+                            <p id="earnings-total" class="fw-semibold fs-4 mb-0 me-auto" role="status"></p>
+                            <a class="btn btn-sm btn-outline-primary" href="index.html?tool=analyst">Ask analyst</a>
+                            <button class="btn btn-sm btn-outline-secondary" type="button" id="export-earnings">Export CSV</button>
+                        </div>
+                        <div id="earnings-departments" class="d-flex gap-2 flex-wrap mb-2" role="group" aria-label="Departments to include"></div>
                         <div class="chart-container-main">
-                            <canvas id="earningsChart"></canvas>
+                            <canvas id="earningsChart" role="img" aria-label="Monthly earnings by department" aria-describedby="earnings-total"></canvas>
                         </div>
                     </div>
 
                     <!-- Side Stats -->
-                    <div style="display: flex; flex-direction: column; gap: 24px;">
+                    <div class="earnings-stats">
                         <div class="stats-card">
                             <div class="d-flex justify-content-between align-items-center mb-2">
                                 <div>
@@ -114,7 +133,7 @@
             </div>
 
             <!-- Recent Activity -->
-            <div class="dashboard-grid grid-cols-2">
+            <div class="dashboard-grid grid-cols-2" data-widget-title="Recent students and popular courses">
                 <!-- Recent Students -->
                 <div class="dashboard-card">
                     <div class="dashboard-card-header d-flex justify-content-between align-items-center">
@@ -124,7 +143,7 @@
                     <div class="dashboard-card-body">
                         <div class="list-group list-group-flush">
                             <div class="list-group-item d-flex align-items-center px-0 py-3">
-                                <img src="https://ui-avatars.com/api/?name=John+Smith&background=0d6efd&color=fff" alt="John Smith" class="rounded-circle me-3" width="40" height="40" loading="lazy">
+                                <span class="student-initials rounded-circle me-3 bg-primary bg-opacity-10 text-primary" aria-hidden="true">JS</span>
                                 <div class="flex-grow-1">
                                     <h6 class="mb-1">John Smith</h6>
                                     <small class="text-muted">Computer Science - Freshman</small>
@@ -133,7 +152,7 @@
                                 <span class="badge bg-success">Active</span>
                             </div>
                             <div class="list-group-item d-flex align-items-center px-0 py-3">
-                                <img src="https://ui-avatars.com/api/?name=Emily+Davis&background=198754&color=fff" alt="Emily Davis" class="rounded-circle me-3" width="40" height="40" loading="lazy">
+                                <span class="student-initials rounded-circle me-3 bg-success bg-opacity-10 text-success" aria-hidden="true">ED</span>
                                 <div class="flex-grow-1">
                                     <h6 class="mb-1">Emily Davis</h6>
                                     <small class="text-muted">Biology - Sophomore</small>
@@ -142,7 +161,7 @@
                                 <span class="badge bg-success">Active</span>
                             </div>
                             <div class="list-group-item d-flex align-items-center px-0 py-3">
-                                <img src="https://ui-avatars.com/api/?name=Michael+Brown&background=dc3545&color=fff" alt="Michael Brown" class="rounded-circle me-3" width="40" height="40" loading="lazy">
+                                <span class="student-initials rounded-circle me-3 bg-danger bg-opacity-10 text-danger" aria-hidden="true">MB</span>
                                 <div class="flex-grow-1">
                                     <h6 class="mb-1">Michael Brown</h6>
                                     <small class="text-muted">Mathematics - Junior</small>

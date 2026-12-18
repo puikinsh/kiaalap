@@ -13,6 +13,7 @@ window.bootstrap = bootstrap;
 // tooltip or popover initialisation here — dashboard.js owns it.
 import layout from './layout.js';
 import './dashboard.js';
+import './records.js';
 import { load, initLazyLibraries } from './lazy.js';
 
 window.layout = layout;

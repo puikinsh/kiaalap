@@ -6,6 +6,7 @@
  * bug this file was written to fix.
  */
 
+import { initCampus, initPageResults } from './campus.js';
 import * as bootstrap from 'bootstrap';
 import {
   isMobile,
@@ -73,20 +74,27 @@ function initSearch() {
   const searchBackdrop = document.getElementById('searchBackdrop');
 
   if (!searchToggle || !searchForm) return;
+  const results = document.getElementById('searchResults');
+  initPageResults(searchInput, results);
+  searchForm.inert = true;
 
   function closeSearchBar() {
+    searchForm.inert = true;
+    results?.classList.remove('show');
     searchForm.classList.remove('active');
     searchBackdrop?.classList.remove('active');
     searchToggle.style.visibility = 'visible';
+    searchToggle.focus();
     if (searchInput) searchInput.value = '';
   }
 
   searchToggle.addEventListener('click', function (e) {
     e.stopPropagation();
+    searchForm.inert = false;
     searchForm.classList.add('active');
     searchBackdrop?.classList.add('active');
     searchToggle.style.visibility = 'hidden';
-    setTimeout(() => searchInput?.focus(), 300);
+    searchInput?.focus();
   });
 
   closeSearch?.addEventListener('click', function (e) {
@@ -110,7 +118,22 @@ function initActiveMenuHighlighting() {
   // Server-side rendering already marks the active link via the `page` context
   // in vite.config.js. This is the fallback for pages served without that
   // context (e.g. the standalone auth pages) and for deep links.
-  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  let currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  const tool = new URLSearchParams(location.search).get('tool');
+  const current = [...document.querySelectorAll('#campusTools a')].find(
+    (link) => link.getAttribute('href') === 'index.html?tool=' + tool
+  );
+  if (current && currentPage === 'index.html') {
+    currentPage = current.getAttribute('href');
+    current.setAttribute('aria-current', 'page');
+    const breadcrumb = document.querySelector('.top-navbar .breadcrumb-item.active');
+    if (breadcrumb) breadcrumb.textContent = current.textContent.trim();
+    const dashboard = document.getElementById('dashboardSubmenu');
+    dashboard.classList.remove('show');
+    dashboard.querySelector('.active')?.classList.remove('active');
+    dashboard.previousElementSibling.classList.remove('active');
+    dashboard.previousElementSibling.setAttribute('aria-expanded', 'false');
+  }
   const navLinks = document.querySelectorAll('.sidebar-nav .nav-link:not(.has-submenu)');
 
   navLinks.forEach((link) => {
@@ -149,6 +172,7 @@ function initBootstrapComponents() {
 // Bootstrap's and cancel it out.
 document.addEventListener('DOMContentLoaded', function () {
   initSidebar();
+  initCampus();
   initSearch();
   initActiveMenuHighlighting();
   initBootstrapComponents();

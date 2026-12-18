@@ -1,3 +1,4 @@
+import { saveState, watchState } from './campus.js';
 /* Kiaalap Dashboard - Charts Initialization */
 
 // Imported rather than read off `window.Chart`, so this module states its own
@@ -10,18 +11,36 @@ if (reducedMotion) Chart.defaults.animation = false;
 // Chart.js default configuration
 Chart.defaults.font.family =
   '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
-Chart.defaults.color = '#6b7280';
+// Keep canvas labels legible when the system or the saved mode changes.
+function applyChartTheme() {
+  const dark = document.documentElement.dataset.legacyTheme === 'dark';
+  const ink = dark ? '#b9c9de' : '#55647a';
+  const line = dark ? '#36455a' : '#e3e8ef';
+  Chart.defaults.color = ink;
+  Chart.defaults.borderColor = line;
+  for (const chart of Object.values(Chart.instances)) {
+    const { plugins, scales } = chart.options;
+    if (plugins?.legend?.labels) plugins.legend.labels.color = ink;
+    for (const scale of Object.values(scales || {})) {
+      if (scale.ticks) scale.ticks.color = ink;
+      if (scale.grid) scale.grid.color = line;
+    }
+    chart.update('none');
+  }
+}
+applyChartTheme();
+window.addEventListener('legacychange', applyChartTheme);
+
 Chart.defaults.plugins.legend.display = true;
 Chart.defaults.plugins.legend.position = 'bottom';
 
 document.addEventListener('DOMContentLoaded', function () {
-
   // ========================================
   // UNIVERSITY EARNINGS CHART
   // ========================================
   const earningsCtx = document.getElementById('earningsChart');
   if (earningsCtx) {
-    new Chart(earningsCtx.getContext('2d'), {
+    const chart = new Chart(earningsCtx.getContext('2d'), {
       type: 'line',
       data: {
         labels: [
@@ -73,14 +92,7 @@ document.addEventListener('DOMContentLoaded', function () {
         maintainAspectRatio: false,
         plugins: {
           legend: {
-            position: 'bottom',
-            labels: {
-              padding: 20,
-              usePointStyle: true,
-              font: {
-                size: 12,
-              },
-            },
+            display: false,
           },
           tooltip: {
             mode: 'index',
@@ -135,6 +147,7 @@ document.addEventListener('DOMContentLoaded', function () {
         },
       },
     });
+    wireEarnings(chart);
   }
 
   // ========================================
@@ -463,3 +476,91 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 });
+
+function wireEarnings(chart) {
+  const period = document.getElementById('earnings-period');
+  const controls = document.getElementById('earnings-departments');
+  const total = document.getElementById('earnings-total');
+  if (!period || !controls || !total) return;
+
+  const months = [...chart.data.labels];
+  const series = chart.data.datasets.map((dataset) => [...dataset.data]);
+  const currency = new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: 0,
+  });
+
+  // One set of native controls drives the visible lines and their accessible totals.
+  const filters = chart.data.datasets.map((dataset, i) => {
+    const label = document.createElement('label');
+    label.className = 'border rounded py-1 px-2 small d-flex align-items-center gap-2';
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.checked = true;
+    checkbox.style.accentColor = dataset.borderColor;
+    checkbox.addEventListener('change', update);
+    const caption = document.createElement('span');
+    label.append(checkbox, caption);
+    controls.append(label);
+    return { checkbox, caption, dataset, values: series[i] };
+  });
+
+  const key = 'kiaalap.earnings.v1';
+  function update(persist = true) {
+    const fullYear = period.value === 'all';
+    const start = fullYear ? 0 : Number(period.value) * 3;
+    const end = fullYear ? months.length : start + 3;
+    chart.data.labels = months.slice(start, end);
+    const selected = filters.filter((item) => item.checkbox.checked).length;
+    let combined = 0;
+    filters.forEach(({ checkbox, caption, dataset, values }, i) => {
+      dataset.data = values.slice(start, end);
+      const subtotal = dataset.data.reduce((sum, amount) => sum + amount, 0);
+      const value = document.createElement('bdi');
+      value.dir = 'ltr';
+      value.textContent = '$' + subtotal + 'k';
+      const name = dataset.label === 'Electrical' ? 'Electrical Engineering' : dataset.label;
+      caption.replaceChildren(name, ' ', value);
+      checkbox.disabled = selected === 1 && checkbox.checked;
+      chart.setDatasetVisibility(i, checkbox.checked);
+      if (checkbox.checked) combined += subtotal;
+    });
+    total.textContent = currency.format(combined * 1000);
+    if (persist) {
+      const departments = filters
+        .filter((item) => item.checkbox.checked)
+        .map((item) => item.dataset.label);
+      saveState(key, { period: period.value, departments, total: combined * 1000 });
+    }
+    chart.update();
+  }
+
+  period.addEventListener('change', update);
+  watchState(key, (saved) => {
+    period.value = ['0', '1', '2', '3'].includes(saved?.period) ? saved.period : 'all';
+    const departments = Array.isArray(saved?.departments) ? saved.departments : [];
+    const hasMatch = filters.some((item) => departments.includes(item.dataset.label));
+    filters.forEach(({ checkbox, dataset }) => {
+      checkbox.checked = !hasMatch || departments.includes(dataset.label);
+    });
+    update(false);
+  });
+
+  document.getElementById('export-earnings')?.addEventListener('click', () => {
+    const columns = filters.filter((item) => item.checkbox.checked).map((item) => item.dataset);
+    const rows = [
+      ['Month', ...columns.map((column) => column.label + ' (USD)')],
+      ...chart.data.labels.map((month, i) => [
+        month,
+        ...columns.map((column) => column.data[i] * 1000),
+      ]),
+    ];
+    const csv = rows.map((row) => row.join(',')).join('\r\n');
+    const link = document.createElement('a');
+    link.download = 'department-earnings.csv';
+    link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  });
+}

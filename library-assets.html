@@ -464,38 +464,8 @@ document.addEventListener('DOMContentLoaded', function() {
             gridView.addEventListener('change', toggleView);
             listView.addEventListener('change', toggleView);
 
-            // Filter functionality
-            const categoryFilter = document.getElementById('categoryFilter');
-            const statusFilter = document.getElementById('statusFilter');
-            const locationFilter = document.getElementById('locationFilter');
-
-            function applyFilters() {
-                console.log('Filters applied:', {
-                    category: categoryFilter.value,
-                    status: statusFilter.value,
-                    location: locationFilter.value
-                });
-                // Implementation would filter the displayed assets
-            }
-
-            categoryFilter.addEventListener('change', applyFilters);
-            statusFilter.addEventListener('change', applyFilters);
-            locationFilter.addEventListener('change', applyFilters);
-
-            // Search functionality
-            const searchInput = document.querySelector('#searchInput');
-            let searchTimeout;
-
-            if (searchInput) {
-                searchInput.addEventListener('input', function() {
-                    clearTimeout(searchTimeout);
-                    searchTimeout = setTimeout(() => {
-                        console.log('Searching for:', this.value);
-                        // Implementation would filter assets based on search term
-                    }, 300);
-                });
-            }
-        });
+            });
 </script>
 
+<script type="module" src="/src/js/directory.js"></script>
 {{> scripts}}
