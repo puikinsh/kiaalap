@@ -1,16 +1,13 @@
-# Kiaalap v4.0.1 — Bootstrap 5.3.9, Dependency Refresh, Mobile Layout Fix
+# Kiaalap 4.1.0 · December 18, 2026
 
-Maintenance release. Bootstrap 5 remains the UI foundation.
+[Open Class attendance](https://colorlib.com/polygon/kiaalap/index.html?tool=focus) · [Component library](https://kiaalap.colorlib.com/components/) · [Tutorials](https://kiaalap.colorlib.com/tutorials/)
 
-## Fixes
+- Open **Class attendance** from the original menu. Choose a class date. Record attendance for the sample students. Mark remaining students present, export the register and switch dates. The eight starter students match the directory cards.
+- Customize the dashboard layout and save named views. Switch between light and dark themes, English, Spanish and Arabic with right-to-left layout.
+- Build a page with up to 24 blocks from 33 components. Save editable JSON or export standalone HTML with local interactions.
+- Turn a message into a task, reschedule it from a project calendar and export an ICS file. Review activity, restore drafts and preview invoices using sample records.
+- Explore reports and ask the offline analyst about the underlying data. Keep credentials on the server when adding a model provider.
 
-- **Mobile layout:** 36 pages carried an inline critical-CSS rule that kept a 260px left margin on phones, overriding the stylesheet and pushing content off-screen. The margin now applies only from 769px up.
-- **Leaflet maps:** default marker icons and shadows 404ed in the production build; they are now bundled.
-- Tab list items use `role="none"` (html-validate 11.21 `presentation-role-style`).
+### Get started
 
-## Dependencies
-
-- Bootstrap 5.3.8 to **5.3.9**
-- Chart.js 4.6.1, FullCalendar 7.1.5, Swiper 14.4, Tom Select 2.7, Cropper.js 2.3.1, Vite 8.3.8, Sass 1.108, ESLint 10.15, Prettier 3.10, html-validate 11.21, Playwright 1.65
-- Quill stays at 2.0.2 (2.0.3 is flagged by GHSA-v3m3-f69x-jf25)
-- `npm audit`: zero vulnerabilities
+Download `kiaalap-4.1.0.zip` for prebuilt pages or `kiaalap-4.1.0-source.zip` for development. Extract the archive and follow `DASHBOARD.md`. Serve the static files over HTTP so JavaScript modules can load. Use sample data. The included inbox, billing, team and AI examples run locally by default. Some optional maps and charts require internet access.

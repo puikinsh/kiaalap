@@ -158,6 +158,7 @@
             </div>
 
             <!-- Calendar View (FullCalendar; loaded on demand via #calendarViewBtn) -->
+            <div data-flow-agenda></div>
             <div class="dashboard-row" id="calendarView" hidden>
                 <div class="dashboard-card">
                     <div class="dashboard-card-header py-4 px-4">
@@ -795,6 +796,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const event = eventData[day];
         if (!event) return;
 
+        document.getElementById('eventDetailsModal').dataset.event = day;
         document.getElementById('modalEventMonth').textContent = event.month;
         document.getElementById('modalEventDay').textContent = event.day;
         document.getElementById('eventDetailsModalLabel').textContent = event.title;
@@ -815,58 +817,9 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
 
-    // Handle clicking on calendar mini elements
-    const calendarMinis = document.querySelectorAll('.calendar-mini');
-    calendarMinis.forEach(mini => {
-        mini.addEventListener('click', function() {
-            // Extract day from the calendar mini element
-            const dayElement = this.querySelector('.h4');
-            const day = dayElement.textContent.trim();
-
-            // Get event data for this day
-            const event = eventData[day];
-            if (event) {
-                showEventDetails(day);
-            }
-        });
-    });
-
-    // Handle event form submission
-    if (addEventForm) {
-        const createEventBtn = document.querySelector('#addEventModal .btn-primary');
-        createEventBtn.addEventListener('click', function() {
-            const formData = new FormData(addEventForm);
-
-            // Basic validation
-            const title = document.getElementById('eventTitle').value;
-            const category = document.getElementById('eventCategory').value;
-            const date = document.getElementById('eventDate').value;
-            const startTime = document.getElementById('eventStartTime').value;
-            const location = document.getElementById('eventLocation').value;
-
-            if (!title || !category || !date || !startTime || !location) {
-                alert('Please fill in all required fields.');
-                return;
-            }
-
-            // Here you would typically send the data to your backend
-            console.log('Creating event:', {
-                title,
-                category,
-                date,
-                startTime,
-                location
-            });
-
-            // Close modal and reset form
-            const modal = bootstrap.Modal.getInstance(document.getElementById('addEventModal'));
-            modal.hide();
-            addEventForm.reset();
-
-            // Show success message
-            alert('Event created successfully!');
-        });
-    }
+    document.dispatchEvent(new CustomEvent('kiaalap:events', {
+        detail: { eventData, showEventDetails, eventDetailsModal }
+    }));
 
     // Calendar view toggle — FullCalendar is fetched the first time the user
     // asks for it, so the ~40 kB gz chunk never loads for visitors who stay on
@@ -890,7 +843,7 @@ document.addEventListener('DOMContentLoaded', function() {
         return Object.entries(eventData).map(([day, e]) => ({
             id: day,
             title: e.title,
-            start: `${EVENT_MONTH}-${day}`,
+            start: e.date || `${EVENT_MONTH}-${day}`,
             allDay: true,
             backgroundColor: CATEGORY_COLOURS[e.category] || '#6c757d',
             borderColor: CATEGORY_COLOURS[e.category] || '#6c757d'
@@ -979,4 +932,5 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
+<script type="module" src="/src/js/event-actions.js"></script>
 {{> scripts}}

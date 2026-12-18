@@ -8,6 +8,14 @@ The pages use demo data. Student and course screens, mailbox, payments and authe
 
 [Live preview](https://colorlib.com/polygon/kiaalap/) · [Template website](https://kiaalap.colorlib.com/) · [Documentation](https://kiaalap.colorlib.com/docs/getting-started/) · [Release downloads](https://github.com/puikinsh/kiaalap/releases)
 
+## Try the Kiaalap dashboard
+
+Compare department earnings, then change the quarter and inspect the new figures. Open **Campus earnings** in Reports and select **Ask analyst** to explore the sample data.
+
+**[Kiaalap 4.1.0](https://github.com/puikinsh/kiaalap/releases/tag/v4.1.0)** · [Try Class attendance](https://colorlib.com/polygon/kiaalap/index.html?tool=focus) · [33 components](https://kiaalap.colorlib.com/components/) · [Page builder](https://colorlib.com/polygon/kiaalap/index.html?tool=templates) · [Guides](https://kiaalap.colorlib.com/docs/)
+
+The [dashboard guide](DASHBOARD.md) covers local setup, rearranging dashboard sections, exporting HTML and running the browser tests.
+
 ## What's included
 
 - Three dashboard layouts, analytics and widgets.

@@ -214,51 +214,8 @@
     {{> footer}}
 </div>
 
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-            // Form submission handling
-            const form = document.getElementById('editDepartmentForm');
-            if (form) {
-                form.addEventListener('submit', function(e) {
-                    e.preventDefault();
-
-                    // Show loading state
-                    const submitBtn = form.querySelector('button[type="submit"]');
-                    const originalText = submitBtn.innerHTML;
-                    submitBtn.innerHTML = '<i class="bi bi-arrow-clockwise spin me-1"></i> Updating...';
-                    submitBtn.disabled = true;
-
-                    // Simulate API call
-                    setTimeout(() => {
-                        // Show success toast
-                        const toastHtml = `
-                            <div class="toast position-fixed top-0 end-0 m-3" role="alert">
-                                <div class="toast-header">
-                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
-                                    <strong class="me-auto">Success</strong>
-                                    <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
-                                </div>
-                                <div class="toast-body">
-                                    Department updated successfully! Redirecting...
-                                </div>
-                            </div>
-                        `;
-
-                        document.body.insertAdjacentHTML('beforeend', toastHtml);
-                        const toast = new bootstrap.Toast(document.querySelector('.toast:last-child'));
-                        toast.show();
-
-                        // Reset button and redirect
-                        setTimeout(() => {
-                            submitBtn.innerHTML = originalText;
-                            submitBtn.disabled = false;
-                            window.location.href = 'departments.html';
-                        }, 2000);
-                    }, 1500);
-                });
-            }
-        });
-</script>
 
 
+
+<script type="module" src="/src/js/directory.js"></script>
 {{> scripts}}

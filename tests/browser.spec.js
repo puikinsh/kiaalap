@@ -135,3 +135,95 @@ test('Cropper.js exports a visible image with the requested size limit', async (
   expect(result.height).toBeLessThanOrEqual(100);
   expect(result.pixel).toEqual([255, 0, 0, 255]);
 });
+
+test('university earnings follow the selected quarter and departments on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/index.html#earnings');
+  await page.getByLabel('Earnings period').selectOption('0');
+  await expect(page.locator('#earnings-total')).toHaveText('$260,000');
+  await page.getByRole('checkbox', { name: /CSE/ }).uncheck();
+  await page.getByRole('checkbox', { name: /Electrical/ }).uncheck();
+  await expect(page.getByRole('checkbox', { name: /Accounting/ })).toBeDisabled();
+  await expect(page.locator('#earnings-total')).toHaveText('$85,000');
+  await expect(page.getByRole('link', { name: 'Customize', exact: true })).toHaveAttribute(
+    'href',
+    'index.html?tool=customize'
+  );
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+});
+
+test('campus shortcuts, saved filters and filtered CSV survive phone navigation', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 820 });
+  await page.goto('/index.html');
+  await page.locator('#notificationsToggle').click();
+  await page.locator('#markNotifications').click();
+  await expect(page.locator('#notificationsToggle .badge')).toBeHidden();
+  await page.reload();
+  await expect(page.locator('#notificationsToggle')).toHaveAccessibleName(
+    'Notifications, 0 unread'
+  );
+  await page.locator('#notificationsToggle').click();
+  await page.locator('#markNotifications').click();
+  await page.locator('[data-notice=events]').click();
+  await expect(page).toHaveURL(/events.html$/);
+  await expect(page.locator('#notificationsToggle .badge')).toHaveText('2');
+  await page.locator('#searchToggle').click();
+  await page.locator('#searchInput').fill('all students');
+  await page.locator('#searchInput').press('Enter');
+  await expect(page).toHaveURL(/all-students.html$/);
+  await page.goto('/index.html');
+  await page.getByLabel('Earnings period').selectOption('0');
+  await page.getByRole('checkbox', { name: /CSE/ }).uncheck();
+  await page.reload();
+  await expect(page.locator('#earnings-total')).toHaveText('$145,000');
+  const pending = page.waitForEvent('download');
+  await page.locator('#export-earnings').click();
+  const csv = readFileSync(await (await pending).path(), 'utf8');
+  expect(csv).toContain('Month,Accounting (USD),Electrical (USD)');
+  expect(csv.split('\r\n')).toHaveLength(4);
+  expect(csv).toContain('Jan,20000,15000');
+  await page.evaluate(() => {
+    localStorage.setItem(
+      'kiaalap.earnings.v1',
+      JSON.stringify({ period: '1', departments: ['CSE'] })
+    );
+    localStorage.setItem('kiaalap-desk-appearance-v1', JSON.stringify({ accent: '#8b2366' }));
+    window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+  });
+  await expect(page.locator('#earnings-total')).toHaveText('$165,000');
+  await expect(page.locator('html')).toHaveAttribute('data-native-accent', '#8b2366');
+});
+
+test('campus preferences, mirrored navigation and saved figures work together', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/index.html');
+  await page.locator('#earnings-period').selectOption('0');
+  await page.locator('.legacy-trigger').click();
+  await page.locator('#legacy-prefs label:has(input[value="dark"])').click();
+  await page.locator('#legacy-prefs label:has(input[value="ar"])').click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'dark');
+  await expect(page.locator('#earnings-total')).toHaveText('$260,000');
+  await page.locator('#sidebarToggle').click();
+  await expect(page.locator('#sidebar')).toBeInViewport();
+  await page.goto('/data-table.html');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+  await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'dark');
+  await expect(page.locator('.datatable-wrapper').first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test('campus tools stay inside the native sidebar and mark the active route', async ({ page }) => {
+  await page.goto('/index.html');
+  await expect(page.locator('[data-widget-title]')).toHaveCount(3);
+  await page.locator('[data-bs-target="#campusTools"]').click();
+  const projects = page.locator('#campusTools a[href="index.html?tool=projects"]');
+  await expect(projects).toBeVisible();
+  await projects.click();
+  await expect(page).toHaveURL(/index\.html\?tool=projects$/);
+  await expect(projects).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('#dashboardSubmenu')).not.toHaveClass(/\bshow\b/);
+});

@@ -233,10 +233,10 @@
                                 <!-- Actions -->
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div>
-                                        <button type="button" class="btn btn-outline-secondary me-2" onclick="saveDraft()">
+                                        <button type="button" class="btn btn-outline-secondary me-2" id="saveDraft">
                                             <i class="bi bi-save"></i> Save Draft
                                         </button>
-                                        <button type="button" class="btn btn-outline-danger" onclick="discardMessage()">
+                                        <button type="button" class="btn btn-outline-danger" id="discardMessage">
                                             <i class="bi bi-trash"></i> Discard
                                         </button>
                                     </div>
@@ -399,42 +399,8 @@ function useTemplate(type) {
     }
 }
 
-// Form functions
-function saveDraft() {
-    alert('Draft saved successfully!');
-}
-
-function discardMessage() {
-    if (confirm('Are you sure you want to discard this message?')) {
-        window.location.href = 'mailbox.html';
-    }
-}
-
-// Handle file attachments
-document.getElementById('attachments')?.addEventListener('change', function(e) {
-    const files = Array.from(e.target.files);
-    const attachmentList = document.getElementById('attachmentList');
-
-    attachmentList.innerHTML = '';
-
-    files.forEach(file => {
-        const fileItem = document.createElement('div');
-        fileItem.className = 'badge bg-secondary me-2 mb-2';
-        fileItem.innerHTML = `
-            <i class="bi bi-paperclip"></i> ${file.name}
-            <span class="ms-1" style="cursor: pointer;" onclick="this.parentElement.remove()">×</span>
-        `;
-        attachmentList.appendChild(fileItem);
-    });
-});
-
-// Form submission
-document.getElementById('composeForm')?.addEventListener('submit', function(e) {
-    e.preventDefault();
-    alert('Message sent successfully!');
-    window.location.href = 'mailbox.html';
-});
 </script>
 
 
+<script type="module" src="/src/js/mail.js"></script>
 {{> scripts}}

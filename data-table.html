@@ -802,30 +802,10 @@ document.addEventListener('DOMContentLoaded', function() {
     // Add export buttons for grade table
     addExportButtons('gradeTable', gradeTable, 'Grades');
 
-    // Action button handlers
-    document.querySelectorAll('.btn-view').forEach(btn => {
-        btn.addEventListener('click', function(e) {
-            e.stopPropagation();
-            alert('View functionality would show detailed information');
-        });
-    });
-
-    document.querySelectorAll('.btn-edit').forEach(btn => {
-        btn.addEventListener('click', function(e) {
-            e.stopPropagation();
-            alert('Edit functionality would open edit form');
-        });
-    });
-
-    document.querySelectorAll('.btn-delete').forEach(btn => {
-        btn.addEventListener('click', function(e) {
-            e.stopPropagation();
-            if (confirm('Are you sure you want to delete this record?')) {
-                const row = this.closest('tr');
-                row.remove();
-            }
-        });
-    });
+    // Row tools use the same DataTable as sorting, filtering and pagination.
+    document.getElementById('studentTable').nativeDataTable = studentTable;
+    document.getElementById('courseTable').nativeDataTable = courseTable;
+    document.getElementById('gradeTable').nativeDataTable = gradeTable;
 });
 
 // Helper function to add export buttons
@@ -870,7 +850,7 @@ function exportToCSV(tableId, filename) {
         cols.forEach((col, idx) => {
             // Skip the actions column (last column)
             if (idx < cols.length - 1 || !col.querySelector('.btn-action')) {
-                rowData.push('"' + col.textContent.trim().replace(/"/g, '""') + '"');
+                rowData.push('"' + col.textContent.trim().replace(/^[=+@-]/, "'$&").replace(/"/g, '""') + '"');
             }
         });
         csv.push(rowData.join(','));
